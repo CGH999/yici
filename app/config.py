@@ -55,7 +55,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         # 每个词记住多少条历史例句，生成新句子时作为"要避开"的清单；0 = 关闭
         "sentence_history": 5,
         "balance": {"warning": 5.0, "refresh_seconds": 300},
-        "server": {"port": 5000, "allow_lan": False, "token": "", "secret": ""},
+        "server": {"port": 5000, "allow_lan": False, "open_browser": True, "token": "", "secret": ""},
         "ui": {"show_phonetic": True},
     },
     "fsrs.json": {

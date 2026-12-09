@@ -41,7 +41,12 @@
         <div class="grow">
           <div class="w">{{ row.word }}{% if row.phonetic %} <span class="phonetic">{{ row.phonetic }}</span>{% endif %}</div>
           <div class="t">{{ row.translation|short(40) }}</div>
-          {% if row.note %}<div class="t">笔记：{{ row.note|short(30) }}</div>{% endif %}
+          {% if row.note %}
+            <details class="note-details">
+              <summary>{{ row.note|short(28) }}</summary>
+              <div class="note-body">{{ row.note }}</div>
+            </details>
+          {% endif %}
         </div>
         <div class="side">
           {% if row.learn_state == 'mastered' %}<span class="badge ok">已熟练</span>

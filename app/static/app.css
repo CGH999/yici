@@ -741,3 +741,29 @@ body.has-corner-nav .shell { padding-bottom: 116px; }
 @media (max-width: 640px) {
   html, body { overflow-x: hidden; }
 }
+
+/* 词书里的笔记：默认收起，点开看完整内容（词根词缀可能有好几行） */
+.note-details { margin-top: 6px; }
+.note-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12.5px;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.note-details summary::before { content: "笔记 ·"; color: #9a9791; }
+.note-details summary::-webkit-details-marker { display: none; }
+.note-details[open] summary { color: var(--accent-deep); }
+.note-body {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #faf9f6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: #4a4a52;
+}

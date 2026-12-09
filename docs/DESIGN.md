@@ -1,7 +1,7 @@
-﻿# 译词 · 设计文档 v0.1
+# 译词 · 设计文档 v0.1
 
 > 状态：**待审**。本文档只定结构与规则，不含实现代码。审完这一版再开工。
-> 项目目录：`word-app`（本地开发目录，随机器不同）
+> 项目目录：`D:\NC\pythonObject\word-app`
 
 ---
 
@@ -910,3 +910,19 @@ if word.get("last_answer_id") != answer_id:   # 上一轮存下的 same id → �
 - 第二轮作答能正常写回
 - 两轮各写一条 history
 - 同一批次内重复 `_apply` 仍然只写一次
+
+### 15.12 启动时是否自动打开浏览器的开关（2026-12-09）
+
+`config/app.json` 的 `server.open_browser`（默认 `true`）控制打包版启动后是否拉起浏览器；
+剪贴板复制不受影响，始终执行。
+
+优先级（`run.should_open_browser`）：
+
+| 场景 | 行为 |
+|---|---|
+| `--browser on` | 总是打开（覆盖配置） |
+| `--browser off` | 从不打开 |
+| `--browser auto`（默认）+ 打包运行 | 按 `server.open_browser` |
+| `--browser auto` + 源码运行 | 不打开（免得每次调试弹窗口） |
+
+设置页「服务器 → 访问范围」里有两个勾选框：允许非本机访问、启动后自动打开浏览器。

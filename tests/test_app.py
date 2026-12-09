@@ -301,6 +301,18 @@ class AppSmokeTest(unittest.TestCase):
         self.assertEqual(rule["sentence_min"], 0.6)
         self.assertEqual(rule["total_min"], 0.75)
 
+    def test_open_browser_setting_round_trip(self):
+        """设置页的"启动后自动打开浏览器"要能存下来，且默认是勾上的。"""
+        page = self.client.get("/me/settings").get_data(as_text=True)
+        self.assertIn('name="server_open_browser" checked', page)
+
+        self.client.post("/me/settings", data={"server_open_browser": "on"}, follow_redirects=True)
+        self.assertTrue(self.config.app["server"]["open_browser"])
+
+        # 不传这个字段 = 没勾
+        self.client.post("/me/settings", data={"learning_per_round": "10"}, follow_redirects=True)
+        self.assertFalse(self.config.app["server"]["open_browser"])
+
     def test_api_key_can_be_updated(self):
         response = self.client.post(
             "/me/settings", data={"api_key": "sk-abcdefghijklmnopqrst"}, follow_redirects=True

@@ -173,6 +173,10 @@
           <input type="checkbox" name="server_allow_lan" {{ 'checked' if server.get('allow_lan') }}>
           <span class="small muted">允许非本机访问（手机 / 别的电脑）</span>
         </label>
+        <label class="row" style="cursor:pointer;background:transparent;padding:0;margin-top:8px">
+          <input type="checkbox" name="server_open_browser" {{ 'checked' if server.get('open_browser', True) }}>
+          <span class="small muted">启动后自动打开浏览器（地址仍会复制到剪贴板）</span>
+        </label>
       </div>
     </div>
     <div class="field-row">

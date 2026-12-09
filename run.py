@@ -202,6 +202,23 @@ def _launch_known_browser(url: str) -> str | None:
     return None
 
 
+def should_open_browser(choice: str, server: dict, frozen: bool) -> bool:
+    """启动后是否自动打开浏览器。
+
+    :param choice: 命令行 ``--browser``：auto / on / off
+    :param server: ``config/app.json`` 里的 server 段
+    :param frozen: 是否打包成 exe 运行
+    """
+    if choice == "on":
+        return True
+    if choice == "off":
+        return False
+    # auto：打包运行时看配置里的开关；源码运行默认不弹，免得每次调试都开一个窗口
+    if not frozen:
+        return False
+    return bool(server.get("open_browser", True))
+
+
 def main() -> None:
     config = Config()
     server = config.app.get("server") or {}
@@ -214,13 +231,13 @@ def main() -> None:
     parser.add_argument("--allow-lan", action="store_true", default=None,
                         help="允许局域网访问（等价于设置里打开开关）")
     parser.add_argument("--browser", choices=("auto", "on", "off"), default="auto",
-                        help="启动后是否打开浏览器：auto=打包运行时打开，on=总是，off=从不")
+                        help="启动后是否打开浏览器：auto=按设置里的开关，on=总是，off=从不")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
 
     allow_lan = default_lan if args.allow_lan is None else True
     host = args.host or ("0.0.0.0" if allow_lan else "127.0.0.1")
-    open_browser = args.browser == "on" or (args.browser == "auto" and is_frozen())
+    open_browser = should_open_browser(args.browser, server, is_frozen())
 
     local_url = f"http://127.0.0.1:{args.port}/"
 

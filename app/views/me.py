@@ -436,6 +436,7 @@ def settings_save():
                 "server": {
                     "port": _port(form.get("server_port"), current_port),
                     "allow_lan": form.get("server_allow_lan") == "on",
+                    "open_browser": form.get("server_open_browser") == "on",
                 },
             },
         )
